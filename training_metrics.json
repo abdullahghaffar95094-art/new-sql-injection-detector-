@@ -1,0 +1,46 @@
+{
+  "accuracy": 0.9964,
+  "precision": 0.9996,
+  "recall": 0.9899,
+  "f1": 0.9947,
+  "train_size": 26965,
+  "test_size": 6742,
+  "total_size": 33707,
+  "class_distribution": {
+    "safe_0": 22309,
+    "sqli_1": 11398
+  },
+  "report": {
+    "0": {
+      "precision": 0.9948706512042819,
+      "recall": 0.9997758852532497,
+      "f1-score": 0.9973172367538564,
+      "support": 4462.0
+    },
+    "1": {
+      "precision": 0.9995571302037201,
+      "recall": 0.9899122807017544,
+      "f1-score": 0.9947113265755839,
+      "support": 2280.0
+    },
+    "accuracy": 0.996440225452388,
+    "macro avg": {
+      "precision": 0.9972138907040009,
+      "recall": 0.994844082977502,
+      "f1-score": 0.9960142816647202,
+      "support": 6742.0
+    },
+    "weighted avg": {
+      "precision": 0.9964555180269931,
+      "recall": 0.996440225452388,
+      "f1-score": 0.9964359737448886,
+      "support": 6742.0
+    }
+  },
+  "data_source": "csv",
+  "csv_files": [
+    "sqli.csv",
+    "sqliv2.csv"
+  ],
+  "data_dir": "C:\\Users\\Microsoft\\Downloads\\sql\\data\\raw"
+}

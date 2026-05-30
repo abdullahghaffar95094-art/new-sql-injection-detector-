@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan history · SQLi Guard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="history-page page-enter">
+    <div class="noise" aria-hidden="true"></div>
+
+    <nav class="navbar">
+        <a href="/" class="logo">SQLi <span class="logo-accent">Guard</span></a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu"></button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="/">Scanner</a></li>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/history" class="nav-cta">History</a></li>
+        </ul>
+    </nav>
+
+    <header class="history-hero section-reveal">
+        <div class="history-hero-glow"></div>
+        <div class="history-hero-inner">
+            <p class="eyebrow">Audit trail</p>
+            <h1>Scan <span class="gradient-text">history</span></h1>
+            <p class="history-hero-lead">Every saved analysis with animated risk summary from your local database.</p>
+        </div>
+    </header>
+
+    <div class="history-shell">
+        <div class="project-health-panel section-reveal history-health-panel" id="historyHealthPanel">
+            <div class="project-health-head">
+                <h3 class="project-health-title">Project risk &amp; safety</h3>
+                <p class="project-health-note" id="historyRiskNote">Loading…</p>
+            </div>
+            <div class="meter-grid">
+                <div class="meter-block">
+                    <div class="meter-label-row">
+                        <span>Historical risk</span>
+                        <span class="meter-level" id="historyRiskLevel">—</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-fill meter-fill--risk" id="historyRiskBar" style="width: 0%"></div>
+                    </div>
+                    <div class="meter-foot"><span id="historyRiskPct">—</span>% flagged in history</div>
+                </div>
+                <div class="meter-block">
+                    <div class="meter-label-row">
+                        <span>Historical safety</span>
+                        <span class="meter-level meter-level--safe" id="historySafetyLevel">—</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-fill meter-fill--safe" id="historySafetyBar" style="width: 0%"></div>
+                    </div>
+                    <div class="meter-foot"><span id="historySafetyPct">—</span>% clean in history</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="history-toolbar section-reveal">
+            <h2 class="history-table-title">All scans</h2>
+            <a href="/" class="back-link">← Back to scanner</a>
+        </div>
+
+        <div class="data-table-wrap section-reveal table-wrap--shine">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Input</th>
+                        <th>Result</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for scan in scans %}
+                    <tr>
+                        <td class="cell-mono">{{ scan.id }}</td>
+                        <td class="cell-url">{{ scan.url }}</td>
+                        <td>
+                            {% if scan.is_vulnerable %}
+                            <span class="badge badge-vuln">Flagged</span>
+                            {% else %}
+                            <span class="badge badge-safe">Clean</span>
+                            {% endif %}
+                        </td>
+                        <td class="cell-mono">{{ scan.timestamp }}</td>
+                    </tr>
+                    {% else %}
+                    <tr class="empty-row">
+                        <td colspan="4">No scans recorded yet. Run an analysis from the home page.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer class="site-footer history-footer">
+        <p>SQLi Guard · © 2026</p>
+    </footer>
+
+    <script src="/static/history.js"></script>
+</body>
+
+</html>

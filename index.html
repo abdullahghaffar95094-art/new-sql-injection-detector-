@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Injection Detector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body class="page-home page-enter">
+    <div class="noise" aria-hidden="true"></div>
+
+    <nav class="navbar">
+        <a href="/" class="logo">SQLi <span class="logo-accent">Guard</span></a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu"></button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#">Home</a></li>
+            <li><a href="#scan">Scanner</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="/history" class="nav-cta">History</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-glow hero-glow--pulse"></div>
+        <div class="hero-content animate-hero">
+            <p class="eyebrow">🔒 Enterprise-Grade Security Analysis</p>
+            <h1>Advanced <span class="gradient-text">SQL Injection</span><br>Detection System</h1>
+            <p class="hero-lead">
+                Harness the power of machine learning and pattern recognition to identify SQL injection vulnerabilities
+                in real-time.
+                Protect your applications with our professional-grade security scanner.
+            </p>
+            <div class="hero-actions">
+                <a href="#scan" class="btn btn-primary">🚀 Start Scanning</a>
+                <a href="/history" class="btn btn-ghost">📊 View Analytics</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="stats-strip section-reveal" id="statsStrip" aria-live="polite">
+        <div class="stats-inner">
+            <div class="stat-card stat-card--pop">
+                <span class="stat-value" id="statTotal">—</span>
+                <span class="stat-label">Total scans</span>
+            </div>
+            <div class="stat-card stat-card-warn stat-card--pop">
+                <span class="stat-value" id="statVuln">—</span>
+                <span class="stat-label">Flagged</span>
+            </div>
+            <div class="stat-card stat-card-safe stat-card--pop">
+                <span class="stat-value" id="statSafe">—</span>
+                <span class="stat-label">Clean</span>
+            </div>
+        </div>
+        <div class="project-health-panel" id="projectHealthPanel">
+            <div class="project-health-head">
+                <h3 class="project-health-title">Project risk &amp; safety</h3>
+                <p class="project-health-note" id="projectRiskNote">Loading history summary…</p>
+            </div>
+            <div class="meter-grid">
+                <div class="meter-block">
+                    <div class="meter-label-row">
+                        <span>Historical risk</span>
+                        <span class="meter-level" id="projectRiskLevel">—</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-fill meter-fill--risk" id="projectRiskBar" style="width: 0%"></div>
+                    </div>
+                    <div class="meter-foot"><span id="projectRiskPct">—</span>% of saved scans flagged</div>
+                </div>
+                <div class="meter-block">
+                    <div class="meter-label-row">
+                        <span>Historical safety</span>
+                        <span class="meter-level meter-level--safe" id="projectSafetyLevel">—</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-fill meter-fill--safe" id="projectSafetyBar" style="width: 0%"></div>
+                    </div>
+                    <div class="meter-foot"><span id="projectSafetyPct">—</span>% of saved scans clean</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="scan" class="scan-section section-reveal">
+        <div class="section-head">
+            <h2>Scanner</h2>
+            <p class="section-sub">Validated input, detailed indicators, and clear causes for both detection and errors.
+            </p>
+        </div>
+
+        <div class="scanner-card scanner-card--lift">
+            <div class="scanner-card-inner">
+                <label class="field-label" for="urlInput">URL or payload</label>
+                <div class="input-wrap" id="inputWrap">
+                    <textarea id="urlInput" class="scan-input" rows="3" spellcheck="false" autocomplete="off"
+                        placeholder="Enter a target URL to analyze..." maxlength="4096"></textarea>
+                    <div class="input-meta">
+                        <span id="healthBadge" class="health-badge">…</span>
+                    </div>
+                </div>
+                <p class="field-hint" id="fieldHint">Only test systems you own or have permission to assess.</p>
+
+                <div class="validation-banner validation-error" id="validationError" hidden></div>
+                <div class="validation-banner validation-warn" id="validationWarn" hidden></div>
+
+                <fieldset class="mode-fieldset">
+                    <legend class="mode-legend">Detection mode</legend>
+                    <div class="mode-options">
+                        <label class="mode-pill">
+                            <input type="radio" name="scanMode" value="model" checked>
+                            <span>Model <small>ML classifier only (best when trained)</small></span>
+                        </label>
+                        <label class="mode-pill">
+                            <input type="radio" name="scanMode" value="general">
+                            <span>General <small>rule-based patterns only</small></span>
+                        </label>
+                        <label class="mode-pill">
+                            <input type="radio" name="scanMode" value="hybrid">
+                            <span>Hybrid <small>model + general (recommended)</small></span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="scanner-actions">
+                    <button type="button" id="scanBtn" class="btn btn-primary btn-scan">
+                        <span class="btn-text">Analyze input</span>
+                        <span class="btn-loader" hidden></span>
+                    </button>
+                    <button type="button" id="clearBtn" class="btn btn-ghost btn-clear">Clear</button>
+                </div>
+
+                <div id="resultBox" class="result-box" role="status"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features section-reveal">
+        <div class="section-head">
+            <h2>Features</h2>
+            <p class="section-sub">Built for quick triage and learning—not a replacement for professional pentesting.
+            </p>
+        </div>
+        <div class="feature-grid">
+            <div class="card">
+                <div class="card-icon">◇</div>
+                <h3>Structured validation</h3>
+                <p>Length limits, normalization, and clear error messages before analysis runs.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">◎</div>
+                <h3>Pattern + ML</h3>
+                <p>Heuristic rules always run in full mode; optional scikit-learn model when <code>sql_model.pkl</code>
+                    is present.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">▣</div>
+                <h3>Indicators</h3>
+                <p>See which signals triggered a flag instead of a single opaque score.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">✦</div>
+                <h3>History &amp; stats</h3>
+                <p>Persisted scans in SQLite with a simple dashboard strip and full history page.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="how-it-works section-reveal">
+        <div class="section-head">
+            <h2>How it works</h2>
+            <p class="section-sub">Three short steps from paste to result.</p>
+        </div>
+        <div class="feature-grid steps-grid">
+            <div class="card card-step">
+                <span class="step-num">1</span>
+                <h3>Paste input</h3>
+                <p>URL with query string, raw parameter value, or SQL-like fragment.</p>
+            </div>
+            <div class="card card-step">
+                <span class="step-num">2</span>
+                <h3>Server validates &amp; classifies</h3>
+                <p>Input is normalized and checked; detection runs in the mode you choose.</p>
+            </div>
+            <div class="card card-step">
+                <span class="step-num">3</span>
+                <h3>Review result</h3>
+                <p>Safe or flagged, with indicators and optional warnings—saved to history.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about section-reveal">
+        <div class="section-head">
+            <h2>About</h2>
+            <p class="section-sub">Educational and defensive use on authorized systems.</p>
+        </div>
+        <div class="about-content">
+            <p>
+                SQLi Guard analyzes text you submit and looks for patterns commonly associated with SQL injection.
+                It does not crawl remote sites or send payloads over the network—everything runs in this Flask app.
+            </p>
+            <p>
+                Use it to sanity-check queries, URLs, and payloads during development, or to teach how heuristic
+                detection behaves.
+                For production security, combine code review, parameterized queries, WAFs, and professional testing.
+            </p>
+            <p class="tech-stack"><strong>Stack:</strong> Flask · SQLite · scikit-learn (optional) · HTML · CSS · JS</p>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <p>SQLi Guard · Securing web applications · © 2026</p>
+    </footer>
+
+    <!-- PDF Report Template (Hidden) -->
+    <div id="pdfReportContainer" style="display: none;">
+        <div id="pdfReportTemplate" class="pdf-report">
+            <div class="pdf-header">
+                <div class="pdf-logo">SQLi Guard</div>
+                <div class="pdf-title">Vulnerability Assessment Report</div>
+            </div>
+            <div class="pdf-meta">
+                <div class="pdf-meta-item"><strong>Date:</strong> <span id="pdfDate"></span></div>
+                <div class="pdf-meta-item"><strong>Report ID:</strong> <span id="pdfReportId"></span></div>
+                <div class="pdf-meta-item"><strong>Scan Mode:</strong> <span id="pdfMode"></span></div>
+                <div class="pdf-meta-item"><strong>Engine:</strong> <span id="pdfEngine"></span></div>
+            </div>
+            <div class="pdf-section">
+                <h3 class="pdf-section-title">Target Information</h3>
+                <div class="pdf-target-box" id="pdfTarget"></div>
+            </div>
+            <div class="pdf-section">
+                <h3 class="pdf-section-title">Risk Summary</h3>
+                <div class="pdf-risk-grid">
+                    <div class="pdf-risk-card" id="pdfStatusCard">
+                        <div class="pdf-risk-label">Overall Status</div>
+                        <div class="pdf-risk-value" id="pdfStatus"></div>
+                    </div>
+                    <div class="pdf-risk-card" id="pdfScoreCard">
+                        <div class="pdf-risk-label">Risk Score</div>
+                        <div class="pdf-risk-value" id="pdfScore"></div>
+                    </div>
+                </div>
+                <p class="pdf-risk-text" id="pdfRiskText"></p>
+            </div>
+            <div class="pdf-section" id="pdfFindingsSection">
+                <h3 class="pdf-section-title">Detailed Findings</h3>
+                <table class="pdf-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Indicator</th>
+                            <th>Cause</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pdfFindingsBody">
+                    </tbody>
+                </table>
+            </div>
+            <div class="pdf-section" id="pdfRecommendationsSection">
+                <h3 class="pdf-section-title">Recommendations</h3>
+                <ul class="pdf-recs-list" id="pdfRecsList">
+                </ul>
+            </div>
+            <div class="pdf-footer">
+                Generated automatically by SQLi Guard. This report is for informational purposes only.
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating background particles -->
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+    <!-- Scan progress bar (shown during analysis) -->
+    <div id="scanProgressWrap" class="scan-progress-wrap" hidden>
+        <div class="scan-progress-bar" id="scanProgressBar"></div>
+        <span class="scan-progress-label" id="scanProgressLabel">Analyzing…</span>
+    </div>
+
+    <script src="/static/script.js"></script>
+    <script src="/static/animations.js"></script>
+</body>
+
+</html>
